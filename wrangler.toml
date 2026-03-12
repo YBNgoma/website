@@ -1,0 +1,28 @@
+name = "victory-college"
+compatibility_date = "2026-02-05"
+compatibility_flags = ["nodejs_compat"]
+pages_build_output_dir = ".vercel/output/static"
+
+# D1 Database (run: wrangler d1 create victory-college-db)
+[[d1_databases]]
+binding = "DB"
+database_name = "victory-college-db"
+database_id = "4f7ca16b-7f95-420f-b8ff-04bbf13a7cd9"
+
+# R2 Storage (run: wrangler r2 bucket create victory-college-assets)
+# [[r2_buckets]]
+# binding = "MEDIA_BUCKET"
+# bucket_name = "victory-college-assets"
+
+# Workers AI
+[ai]
+binding = "AI"
+
+# Vectorize for semantic search (run: wrangler vectorize create victory-docs --dimensions=384 --metric=cosine)
+[[vectorize]]
+binding = "VECTORIZE"
+index_name = "victory-docs"
+
+# Environment variables
+[vars]
+ENVIRONMENT = "production"

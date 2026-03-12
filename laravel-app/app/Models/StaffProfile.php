@@ -1,0 +1,22 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class StaffProfile extends Model
+{
+    protected $fillable = [
+        'user_id',
+        'name',
+        'role',
+        'category',
+        'image_path',
+        'bio',
+    ];
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
+}
